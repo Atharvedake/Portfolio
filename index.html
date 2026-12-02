@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atharv Edake — Cybersecurity | Blue Team / SOC</title>
+<meta name="description" content="Portfolio of Atharv Edake, aspiring SOC analyst focused on blue team work (CEH v13): SIEM monitoring, network traffic analysis, Linux systems and identity management.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="cur" aria-hidden="true"><i class="gl2"></i><div class="dt"></div><div class="b"><i></i><i></i><i></i><i></i></div></div>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<div id="pg" aria-hidden="true"></div>
+<div id="ov" role="status" aria-label="Loading. Press any key to skip." hidden><div id="bx"></div><span class="mono skip">click / any key = skip</span></div>
+<nav aria-label="Primary"><a href="#hero" class="mono" style="color:var(--tx)">AE // OPS</a>
+<div class="links mono"><a href="#about">Operator</a><a href="#recon">Monitoring</a><a href="#vuln">Traffic</a><a href="#workflow">Response</a><a href="#arsenal">Skills</a><a href="#archive">Archive</a><a href="#contact">Connect</a></div><button id="mb" class="mono" aria-label="Toggle menu" aria-expanded="false">MENU</button></nav>
+<div id="mm" class="mono" hidden><a href="#about">Operator</a><a href="#recon">Detection &amp; Monitoring</a><a href="#vuln">Network Traffic Analysis</a><a href="#workflow">Incident Response</a><a href="#arsenal">Skills</a><a href="#archive">Operations Archive</a><a href="#creds">Credentials</a><a href="#contact">Connect</a></div>
+<main>
+<section id="hero" aria-label="Introduction">
+<canvas id="cv" aria-hidden="true"></canvas><div class="scan"></div><div class="spot"></div><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+<div class="hud mono"><div>SCOPE / <b>AUTHORIZED LAB</b></div><div>NODES / <b id="nc">0</b> MAPPED</div><div class="r">● ACTIVE MONITORING (ILLUSTRATIVE)</div></div>
+<div class="hero-c">
+<span class="mono" style="color:var(--r)"><span class="dot"></span>BLUE TEAM // SOC CASE FILE</span>
+<h1 class="name" style="margin-top:14px"><div class="str" id="str" aria-hidden="true"></div><span id="d1" class="sg" data-t="ATHARV" style="color:var(--tx);-webkit-text-stroke:0">ATHARV</span><br><span class="sg" data-t="EDAKE" id="d2" aria-label="EDAKE" style="color:var(--tx);-webkit-text-stroke:0">EDAKE</span></h1>
+<div class="mono sub">Aspiring SOC Analyst | Blue Team | CEH v13</div>
+<p class="head">UNDERSTAND THE <i>ATTACKER.</i><br>MONITOR THE SYSTEM.<br>DEFEND WHAT MATTERS.</p>
+<p>Hands-on with SIEM monitoring, network traffic analysis, Linux systems and Active Directory, learning how threats are detected, investigated and contained.</p>
+<div class="btns"><a class="cta" href="#recon"><span class="lb" data-t="Explore Operations">Explore Operations</span><span class="ar">→</span></a><button type="button" class="cta2" id="btn-request-cv" style="border-color:var(--v);background:rgba(168,85,247,.18);color:#fff;cursor:pointer">Request CV <span>[VERIFIED]</span></button><a class="cta2" href="#vuln">View Research <span>[ ]</span></a></div>
+</div>
+<div class="htw" id="ht" aria-label="Interactive terminal"></div>
+</section>
+
+<section id="about" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> cat about.txt<i class="cu"></i></span>
+<h2>THE OPERATOR BEHIND THE <span style="color:var(--v)">SYSTEM.</span></h2>
+<div class="grid2"><div>
+<p class="lead">I’m Atharv Edake, an aspiring SOC analyst focused on blue team and security operations: monitoring, log correlation, and understanding how threats are detected and contained.</p>
+<p>My hands-on labs cover SIEM monitoring with Wazuh and Splunk, threat detection across Windows Event ID 4625/4672 and Linux auth.log, network traffic analysis with Wireshark and Zeek, Active Directory identity management, and incident response ticketing. I hold the CEH v13 certification.</p>
+<p>I believe understanding how attackers think is what makes defensive security truly resilient.</p></div>
+<aside class="panel" aria-label="Identity panel"><div class="ph mono">[ PROFILE PHOTO PLACEHOLDER ]</div>
+<div class="row mono"><span>OPERATOR</span><span>ATHARV EDAKE</span></div><div class="row mono"><span>FOCUS</span><span>BLUE TEAM / SOC</span></div><div class="row mono"><span>CERTIFICATION</span><span>CEH v13</span></div><div class="row mono"><span>LOCATION</span><span>PUNE, INDIA</span></div></aside></div>
+</section>
+
+<section id="recon" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> ./monitor.sh<i class="cu"></i></span><h2><span class="glitch" data-t="01 / DETECTION & MONITORING">01 / DETECTION &amp; MONITORING</span></h2>
+<div class="grid2"><div>
+<svg id="map" viewBox="0 0 700 420" role="group" aria-label="Interactive SIEM log pipeline map (illustrative lab diagram)"></svg>
+<p class="note mono">ILLUSTRATIVE DIAGRAM OF A WAZUH LAB LOG PIPELINE. NOT A LIVE SYSTEM.</p></div>
+<div class="panel detail" aria-live="polite"><div class="mono" id="rId">SELECT A NODE</div><h3 id="rT" style="margin-top:10px">Log Pipeline</h3><p id="rD" style="margin-top:12px">Click or focus any node to see its role in the pipeline, from endpoint logs to analyst review.</p><div id="rTools" style="margin-top:14px"></div></div></div>
+<div class="tpc" id="tp" aria-label="Target profile"></div>
+</section>
+
+<section id="vuln" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> cat traffic.md<i class="cu"></i></span><h2><span class="glitch" data-t="02 / NETWORK TRAFFIC ANALYSIS">02 / NETWORK TRAFFIC<br>ANALYSIS</span></h2>
+<div class="tabs" role="tablist" id="vTabs" aria-label="Traffic analysis topics"></div>
+<div class="panel detail" id="vBody" role="tabpanel" aria-live="polite"></div>
+<p class="note mono" style="margin-top:12px">EDUCATIONAL CONTENT BASED ON MY WIRESHARK LAB. NO REAL ORGANIZATION’S TRAFFIC IS SHOWN.</p>
+</section>
+
+<section id="workflow" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> ./ir-playbook.sh --lab<i class="cu"></i></span><h2><span class="glitch" data-t="03 / INCIDENT RESPONSE WORKFLOW">03 / INCIDENT RESPONSE<br>WORKFLOW</span></h2>
+<div class="flow" id="flow" role="tablist" aria-label="Incident response stages"></div>
+<button id="play" class="btn" style="background:none;color:var(--tx);cursor:pointer;margin:0 0 14px">▶ PLAY RESPONSE FLOW</button>
+<div class="panel detail" id="fBody" role="tabpanel" aria-live="polite"></div>
+<p class="note mono" style="margin-top:12px">BASED ON THE NIST INCIDENT RESPONSE LIFECYCLE. LAB AND EDUCATIONAL SCENARIOS ONLY.</p>
+</section>
+
+<section id="arsenal" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> ls -la skills/<i class="cu"></i></span><h2><span class="glitch" data-t="SKILLS, IN THE ORDER AN ASSESSMENT RUNS.">SKILLS, IN THE ORDER AN ASSESSMENT RUNS.</span></h2>
+<p class="lead" style="max-width:620px;margin-bottom:22px">From first contact with a target to detection and response, with the tools and techniques I use at each stage.</p>
+<div class="tabs" role="tablist" id="aTabs" aria-label="Assessment phases"></div>
+<div class="gd" id="aBody" role="tabpanel" aria-live="polite"></div><div class="grp" id="aGrp"></div>
+</section>
+
+<section id="archive" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> ls findings/<i class="cu"></i></span><h2><span class="glitch" data-t="04 / SECURITY OPERATIONS ARCHIVE">04 / SECURITY<br>OPERATIONS ARCHIVE</span></h2>
+<p class="lead" style="max-width:700px;margin-bottom:20px">Hands-on SOC &amp; Blue Team lab modules documented with live detection rules, PCAP analysis, screenshots, and formal incident reports.</p>
+<div class="repo-bar"><span><b>GITHUB LAB REPO:</b> github.com/Atharvedake/soc-operations-home-lab (Modules 01–03 Completed · 04–05 In Progress)</span><a class="dg-link" href="https://github.com/Atharvedake/soc-operations-home-lab" target="_blank" rel="noopener">OPEN GITHUB REPO ↗</a></div>
+<div class="tabs" id="pf" role="group" aria-label="Filter projects"></div>
+<div id="projects"></div><dialog id="dg" aria-label="Project details"></dialog>
+<p class="note mono" style="margin-top:20px">ISOLATED VIRTUALBOX SOC HOME LAB PROJECTS. CLICK ANY CARD FOR CONFIGS, INCIDENT REPORTS, AND EVIDENCE SCREENSHOTS. NO CLIENT WORK OR EMPLOYMENT IS CLAIMED.</p>
+</section>
+
+<section id="creds" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> cat credentials.txt<i class="cu"></i></span><h2>05 / CREDENTIALS</h2>
+<div class="cred"><div class="badgeph mono">[ CREDLY BADGE PLACEHOLDER ]</div>
+<div><span class="mono" style="color:var(--sp)">CREDENTIAL</span><h3 style="font-size:clamp(14px,1.7vw,20px);line-height:1.3;margin:8px 0 14px">CERTIFIED ETHICAL HACKER — CEH v13</h3>
+<div class="row mono"><span>VERIFICATION</span><span>[ ADD CREDLY LINK ]</span></div><div class="row mono"><span>ISSUER</span><span>EC-COUNCIL</span></div><div class="row mono"><span>CREDENTIAL ID</span><span>[ ADD ]</span></div><div class="row mono"><span>ISSUED</span><span>[ ADD DATE ]</span></div><p class="note" style="margin-top:12px">Covers ethical hacking methodology, attack techniques, and the tools used to assess and secure systems and networks.</p></div></div>
+</section>
+
+<section id="contact" class="rv">
+<span class="label mono"><b class="pr">root@atharv:~$</b> ./connect.sh<i class="cu"></i></span><span class="mono">06 / ESTABLISH CONNECTION</span>
+<h2 style="margin-top:14px"><span class="glitch" data-t="READY TO EXPLORE WHAT’S UNDER THE SURFACE?">READY TO EXPLORE WHAT’S UNDER THE SURFACE?</span></h2>
+<p class="lead" style="max-width:680px">Interested in security operations, blue team roles, or technical collaboration? Let’s connect. Open to conversations about cybersecurity roles, collaboration and learning.</p>
+<div class="chan">
+<a href="#contact" data-ph="Email"><span class="mono">CHANNEL 01</span><br><b>Email</b><br><span class="note" data-s>Add your address in the code</span></a>
+<a href="#contact" data-ph="LinkedIn"><span class="mono">CHANNEL 02</span><br><b>LinkedIn</b><br><span class="note" data-s>Add your profile URL</span></a>
+<a href="#contact" data-ph="GitHub"><span class="mono">CHANNEL 03</span><br><b>GitHub</b><br><span class="note" data-s>Add your profile URL</span></a></div>
+<p class="mono" style="margin-top:24px;color:var(--v)">▮ SECURE CHANNEL // AWAITING HANDSHAKE</p>
+</section>
+</main>
+<footer class="mono"><span>© Atharv Edake</span><span><b style="color:var(--v)">$</b> echo "stay curious, stay secure"</span></footer>
+
+<div id="cv-backdrop" class="modal-backdrop"></div>
+<dialog id="cv-dialog" class="cv-modal" aria-label="Request CV / Resume">
+  <div class="cv-modal-box mono">
+    <div class="cv-modal-header">
+      <span>[ ACCESS CONTROL // RESUME VERIFICATION ]</span>
+      <button type="button" class="cv-close-btn" id="cv-close" aria-label="Close">✕ CLOSE</button>
+    </div>
+    <div class="cv-modal-body">
+      <div class="cv-badge-row">
+        <span class="cv-shield">🛡️ PII PROTECTION PROTOCOL</span>
+        <span class="cv-status">AUTHENTICATION REQUIRED</span>
+      </div>
+      <h3>Atharv Edake — SOC Analyst / Blue Team</h3>
+      <p class="cv-desc">
+        To prevent automated web crawlers and harvesting of personal mobile contact details, the <b>full unredacted CV</b> is shared directly upon verified recruiter inquiry.
+      </p>
+      
+      <div class="cv-actions">
+        <a href="https://www.linkedin.com/in/atharv-edake-1929am/" target="_blank" rel="noopener" class="cv-act-btn primary">
+          <span>01 // Connect on LinkedIn</span>
+          <small>Fastest response for recruiters &amp; hiring managers →</small>
+        </a>
+        <a href="mailto:Atharvedake2906@gmail.com?subject=Inquiry%20%2F%20Resume%20Request%20for%20Atharv%20Edake%20(SOC%20Analyst)" class="cv-act-btn">
+          <span>02 // Send Direct Email Request</span>
+          <small>Atharvedake2906@gmail.com →</small>
+        </a>
+        <a href="resume.html" target="_blank" class="cv-act-btn subtle">
+          <span>03 // Preview Sanitized ATS Web Resume</span>
+          <small>Interactive single-page viewer with masked contact line →</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body></html>
