@@ -204,10 +204,20 @@ h2 {
   pointer-events:auto
 }
 .name {
-  font-size:clamp(28px,8.2vw,92px);
+  font-size:clamp(26px,4.7vw,76px);
   line-height:1.08;
   text-transform:uppercase;
+  overflow-wrap:normal;
   position:relative
+}
+.name #d1,.name #d2 {
+  display:inline-block;
+  white-space:nowrap
+}
+@media(max-width:860px) {
+  .name {
+    font-size:clamp(26px,8.6vw,56px)
+  }
 }
 .name span {
   color:transparent;
@@ -1496,9 +1506,21 @@ main,footer {
   75%  { opacity:.65; transform:translateX(2px) }
   100% { opacity:1; transform:translateX(0) skewX(0) scale(1); filter:none }
 }
+@keyframes aeFlickerOut {
+  0%   { opacity:1; transform:translateX(0) skewX(0) scale(1); filter:none }
+  25%  { opacity:.65; transform:translateX(2px); filter:drop-shadow(-3px 0 #ff3b4e) drop-shadow(3px 0 #5ac8ff) }
+  45%  { opacity:1; transform:translateX(-3px) }
+  62%  { opacity:.22; transform:translateX(6px) skewX(2deg); filter:drop-shadow(-5px 0 #ff3b4e) drop-shadow(5px 0 #5ac8ff) }
+  80%  { opacity:.9; transform:translateX(-8px) skewX(-3deg) scale(.98); filter:drop-shadow(-6px 0 #ff3b4e) drop-shadow(6px 0 #5ac8ff) }
+  100% { opacity:0; transform:scale(.94); filter:none }
+}
 @keyframes aeBackdropFade {
   from { opacity:0 }
   to   { opacity:1 }
+}
+@keyframes aeBackdropOut {
+  from { opacity:1 }
+  to   { opacity:0 }
 }
 
 /* ===== 19B. SECURE RESUME REQUEST MODAL ===== */
@@ -1512,7 +1534,10 @@ main,footer {
 }
 .modal-backdrop.open {
   display:block;
-  animation:aeBackdropFade .18s ease forwards;
+  animation:aeBackdropFade .18s ease both;
+}
+.modal-backdrop.closing {
+  animation:aeBackdropOut .22s ease both;
 }
 #cv-dialog {
   background:rgba(14,13,21,.96);
@@ -1531,8 +1556,12 @@ main,footer {
   z-index:9000;
   display:block;
   height:fit-content;
-  will-change:transform,opacity;
-  animation:aeFlickerSnap .27s linear forwards;
+}
+#cv-dialog.anim-in {
+  animation:aeFlickerSnap .27s linear both;
+}
+#cv-dialog.closing {
+  animation:aeFlickerOut .23s linear both;
 }
 .cv-modal-box {
   padding:24px;
@@ -1819,8 +1848,12 @@ main,footer {
   display:block;
   height:fit-content;
   max-height:88vh;
-  will-change:transform,opacity;
-  animation:aeFlickerSnap .27s linear forwards;
+}
+#dg.anim-in {
+  animation:aeFlickerSnap .27s linear both;
+}
+#dg.closing {
+  animation:aeFlickerOut .23s linear both;
 }
 #dg::backdrop {
   background:rgba(7,7,11,.82)
@@ -1885,9 +1918,10 @@ main,footer {
 .dg-shot img {
   width:100%;
   aspect-ratio:16/9;
-  object-fit:cover;
+  object-fit:contain;
   display:block;
-  background:#07070b
+  background:#07070b;
+  image-rendering:auto;
 }
 .dg-shot span {
   display:block;
@@ -1979,12 +2013,17 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   justify-content:center;
   padding:20px;
 }
-.ss-lb:not([hidden]) {
-  animation:aeBackdropFade .18s ease forwards;
+.ss-lb.anim-in {
+  animation:aeBackdropFade .18s ease both;
 }
-.ss-lb:not([hidden]) .ss-lb-box {
-  will-change:transform,opacity;
-  animation:aeFlickerSnap .27s linear forwards;
+.ss-lb.anim-in .ss-lb-box {
+  animation:aeFlickerSnap .27s linear both;
+}
+.ss-lb.closing {
+  animation:aeBackdropOut .22s ease both;
+}
+.ss-lb.closing .ss-lb-box {
+  animation:aeFlickerOut .23s linear both;
 }
 .ss-lb[hidden] {
   display:none;
@@ -2054,9 +2093,115 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   border:1px solid rgba(255,255,255,.08);
   display:block;
   transform-origin:center center;
-  will-change:transform;
   user-select:none;
   -webkit-user-drag:none;
+  image-rendering:auto;
+}
+
+/* ===== 21C. MOBILE & SMALL SCREEN OPTIMIZATION ===== */
+@media(max-width:760px) {
+  section {
+    padding:64px 4.5vw;
+  }
+  #hero {
+    padding-top:86px;
+    padding-bottom:44px;
+    min-height:auto;
+  }
+  .btns {
+    gap:10px;
+  }
+  .cta,.cta2 {
+    padding:12px 16px;
+    font-size:12px;
+  }
+  .outx {
+    height:230px;
+    padding:12px;
+    font-size:11.5px;
+    line-height:1.65;
+  }
+  .tc-chips {
+    padding:8px 10px;
+    gap:5px;
+  }
+  .tc-chips button {
+    padding:5px 9px;
+    font-size:10.5px;
+  }
+  .cin-wrap input,.cin-ghost {
+    font-size:16px;
+  }
+  .repo-bar {
+    padding:10px 12px;
+    gap:8px;
+  }
+  .repo-bar span {
+    font-size:11px;
+    line-height:1.5;
+  }
+  #dg,#cv-dialog {
+    max-width:96vw;
+    max-height:86vh;
+  }
+  #dg {
+    padding:16px;
+  }
+  .cv-modal-box {
+    padding:16px;
+  }
+  .dg-links {
+    gap:6px;
+  }
+  .dg-link {
+    font-size:10.5px;
+    padding:7px 10px;
+  }
+  #pg {
+    left:8px;
+    bottom:8px;
+    font-size:9.5px;
+    padding:5px 8px;
+    max-width:calc(100vw - 16px);
+    opacity:.9;
+  }
+  footer {
+    padding:26px 4.5vw 64px;
+  }
+}
+@media(max-width:600px) {
+  .ss-lb {
+    padding:4px;
+  }
+  .ss-lb-box {
+    width:100%;
+    max-width:100%;
+    max-height:94vh;
+  }
+  .ss-lb-top,.ss-lb-bot {
+    padding:9px 10px;
+    gap:8px;
+    font-size:10px;
+  }
+  .ss-lb-stage {
+    padding:4px;
+    min-height:190px;
+  }
+  .ss-lb-stage img {
+    width:100%;
+    max-height:66vh;
+  }
+  .ss-lb-ctrls {
+    width:100%;
+    justify-content:space-between;
+  }
+  .ss-hint {
+    display:none;
+  }
+  .cv-close-btn,.ss-lb-nav button {
+    padding:6px 10px;
+    font-size:10.5px;
+  }
 }
 
 /* ===== 22. BOOT INTRO OVERLAY ===== */
