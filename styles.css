@@ -2018,10 +2018,20 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   font-size:11.5px;
   color:var(--tx);
 }
-.ss-lb-ctrls,.ss-lb-nav {
+.ss-lb-ctrls,.ss-lb-nav,.ss-zoom-grp {
   display:flex;
   align-items:center;
   gap:8px;
+}
+.ss-zoom-grp {
+  gap:4px;
+  padding-right:4px;
+  border-right:1px solid var(--bd);
+}
+.ss-hint {
+  color:var(--tx2);
+  font-size:10px;
+  opacity:.75;
 }
 .ss-lb-stage {
   display:flex;
@@ -2030,6 +2040,10 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   background:#07070b;
   padding:14px;
   min-height:240px;
+  overflow:hidden;
+  position:relative;
+  touch-action:none;
+  user-select:none;
 }
 .ss-lb-stage img {
   max-width:100%;
@@ -2039,6 +2053,10 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   object-fit:contain;
   border:1px solid rgba(255,255,255,.08);
   display:block;
+  transform-origin:center center;
+  will-change:transform;
+  user-select:none;
+  -webkit-user-drag:none;
 }
 
 /* ===== 22. BOOT INTRO OVERLAY ===== */

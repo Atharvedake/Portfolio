@@ -138,15 +138,20 @@
     <div class="ss-lb-top mono">
       <span id="ss-counter">[ EVIDENCE VIEWER // 01 / 04 ]</span>
       <div class="ss-lb-ctrls">
+        <div class="ss-zoom-grp">
+          <button type="button" id="ss-zout" class="cv-close-btn" title="Zoom out">−</button>
+          <button type="button" id="ss-zrst" class="cv-close-btn" title="Reset zoom (100%)">100%</button>
+          <button type="button" id="ss-zin" class="cv-close-btn" title="Zoom in">+</button>
+        </div>
         <a id="ss-raw" class="dg-link sec" href="#" target="_blank" rel="noopener">OPEN RAW ↗</a>
         <button type="button" id="ss-close" class="cv-close-btn">✕ CLOSE</button>
       </div>
     </div>
-    <div class="ss-lb-stage">
-      <img id="ss-img" src="" alt="">
+    <div class="ss-lb-stage" id="ss-stage">
+      <img id="ss-img" src="" alt="" draggable="false">
     </div>
     <div class="ss-lb-bot mono">
-      <span id="ss-cap"></span>
+      <div><span id="ss-cap"></span><small class="ss-hint"> · Scroll / Pinch to Zoom · Drag to Pan · Double-Click</small></div>
       <div class="ss-lb-nav">
         <button type="button" id="ss-prev" class="dg-link sec">← PREV</button>
         <button type="button" id="ss-next" class="dg-link sec">NEXT →</button>
