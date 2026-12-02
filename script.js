@@ -266,10 +266,10 @@ function go(k){var t=document.getElementById(MAP[k]);add('opening <b>'+k+'</b>..
 function runMatrix(){var cv=$('#mxc',host);if(!cv)return;cv.style.display='block';var ctx=cv.getContext('2d'),W=cv.width=host.clientWidth,H=cv.height=host.clientHeight;var cols=Math.floor(W/14)+1,ypos=Array(cols).fill(0),chars='0123456789ABCDEF$#@%+-*/=<>~ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈ';var iv=setInterval(function(){ctx.fillStyle='rgba(4,15,8,0.12)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#00ff66';ctx.font="12px 'JetBrains Mono',monospace";ypos.forEach(function(y,ind){var text=chars[Math.random()*chars.length|0];ctx.fillText(text,ind*14,y);if(y>100+Math.random()*10000)ypos[ind]=0;else ypos[ind]=y+14})},33);setTimeout(function(){clearInterval(iv);cv.style.display='none';ctx.clearRect(0,0,W,H);add('<span style="color:#00ff66">[+] MATRIX STREAM FINISHED // BUFFER RETURNED TO SOC CONSOLE.</span>')},3500)}
 var C={
 help:function(){return'<b>[ GENERAL ]</b>\n  whoami, about, skills, certs, projects, contact\n  cd &lt;section&gt;, ls, clear\n\n<b>[ SOC &amp; BLUE TEAM TOOLS ]</b>\n  wazuh         - Wazuh manager &amp; endpoint agent status\n  auth.log      - SSH brute-force &amp; active-response block log\n  tshark        - Packet capture protocol summary &amp; C2 beacon\n  suricata      - Intrusion Detection System (IDS) alerts\n  matrix        - 3.5s digital green code rain stream\n  hexdump       - Raw memory buffer payload inspection\n  ir-playbook   - NIST incident response containment flow\n  nmap          - Port scan simulation with jump links'},
-whoami:function(){return'Atharv Edake | Cybersecurity | Blue Team / SOC | CEH v13 Trained'},
+whoami:function(){return'Atharv Edake | Cybersecurity | Blue Team / SOC | CEH v13'},
 about:function(){return'Learning how attackers think, so defenses can be built to hold.'},
 skills:function(){return PHS.map(function(p){return'<b>'+p[0].toLowerCase()+'</b>: '+p[1].join(', ')}).join('\n')},
-certs:function(){return'<b>[ TRAINING &amp; CREDENTIALS (1-YEAR TERM COMPLETED) ]</b>\n  • Certified Ethical Hacker (CEH v13) — Curriculum Completed\n  • Licensed Penetration Tester (LPT)  — Completed\n  • Web App Penetration Testing (WAPT) — Completed\n  • CCNA Networking Fundamentals       — Completed'},
+certs:function(){return'Certified Ethical Hacker (CEH v13), EC-Council'},
 projects:function(){return PRJ.map(function(p,i){return'PRJ-0'+(i+1)+'  '+ex(p[0])}).join('\n')},
 contact:function(){return'Email, LinkedIn &amp; GitHub channels available below. Try: cd contact'},
 ls:function(){return Object.keys(MAP).join('  ')},
