@@ -1488,6 +1488,19 @@ main,footer {
   letter-spacing:.04em;
 }
 
+@keyframes aeFlickerSnap {
+  0%   { opacity:0; transform:scale(.94); filter:drop-shadow(-6px 0 #ff3b4e) drop-shadow(6px 0 #5ac8ff) }
+  20%  { opacity:1; transform:translateX(-8px) skewX(-3deg) scale(.98); filter:drop-shadow(-5px 0 #ff3b4e) drop-shadow(5px 0 #5ac8ff) }
+  38%  { opacity:.22; transform:translateX(6px) skewX(2deg) }
+  55%  { opacity:1; transform:translateX(-3px); filter:drop-shadow(-3px 0 #ff3b4e) drop-shadow(3px 0 #5ac8ff) }
+  75%  { opacity:.65; transform:translateX(2px) }
+  100% { opacity:1; transform:translateX(0) skewX(0) scale(1); filter:none }
+}
+@keyframes aeBackdropFade {
+  from { opacity:0 }
+  to   { opacity:1 }
+}
+
 /* ===== 19B. SECURE RESUME REQUEST MODAL ===== */
 .modal-backdrop {
   position:fixed;
@@ -1499,6 +1512,7 @@ main,footer {
 }
 .modal-backdrop.open {
   display:block;
+  animation:aeBackdropFade .18s ease forwards;
 }
 #cv-dialog {
   background:rgba(14,13,21,.96);
@@ -1517,6 +1531,8 @@ main,footer {
   z-index:9000;
   display:block;
   height:fit-content;
+  will-change:transform,opacity;
+  animation:aeFlickerSnap .27s linear forwards;
 }
 .cv-modal-box {
   padding:24px;
@@ -1802,7 +1818,9 @@ main,footer {
   z-index:9001;
   display:block;
   height:fit-content;
-  max-height:88vh
+  max-height:88vh;
+  will-change:transform,opacity;
+  animation:aeFlickerSnap .27s linear forwards;
 }
 #dg::backdrop {
   background:rgba(7,7,11,.82)
@@ -1960,6 +1978,13 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   align-items:center;
   justify-content:center;
   padding:20px;
+}
+.ss-lb:not([hidden]) {
+  animation:aeBackdropFade .18s ease forwards;
+}
+.ss-lb:not([hidden]) .ss-lb-box {
+  will-change:transform,opacity;
+  animation:aeFlickerSnap .27s linear forwards;
 }
 .ss-lb[hidden] {
   display:none;
