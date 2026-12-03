@@ -340,11 +340,15 @@ h2 {
 }
 .ph.ph-img {
   aspect-ratio:1/1;
-  border:1px solid rgba(216,180,254,.35);
+  width:100%;
+  max-width:210px;
+  margin:0 auto 18px;
+  border:1px solid rgba(216,180,254,.45);
+  border-radius:6px;
   background:#0a0910;
   padding:0;
   overflow:hidden;
-  box-shadow:0 0 28px rgba(168,85,247,.18);
+  box-shadow:0 0 24px rgba(168,85,247,.22);
 }
 .ph.ph-img img {
   width:100%;
