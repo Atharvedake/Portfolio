@@ -1,3 +1,4 @@
-# Keep local PDF out of public GitHub repository for PII protection
+# Keep local PDF and standalone portrait file out of public GitHub repository
 Atharv_Edake_Resume.pdf
 README.md
+profile.jpg
