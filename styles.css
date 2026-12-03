@@ -584,21 +584,21 @@ h2 {
 /* ===== 10. CREDENTIALS PANEL ===== */
 .cred-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));
-  gap:22px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));
+  gap:16px;
   align-items:stretch
 }
 .cred {
-  padding:28px;
+  padding:18px 20px;
   border:1px solid rgba(216,180,254,.35);
-  box-shadow:0 0 50px rgba(168,85,247,.15),inset 0 0 36px rgba(168,85,247,.05);
+  box-shadow:0 0 38px rgba(168,85,247,.12),inset 0 0 28px rgba(168,85,247,.04);
   background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.015));
   backdrop-filter:blur(20px);
   border-radius:8px;
   display:grid;
-  grid-template-columns:108px 1fr;
+  grid-template-columns:76px 1fr;
   grid-template-rows:1fr;
-  gap:22px;
+  gap:16px;
   align-items:start
 }
 .cred > div:last-child {
@@ -608,11 +608,15 @@ h2 {
 }
 .cred .dg-links {
   margin-top:auto;
-  padding-top:14px
+  padding-top:10px
+}
+.cred .dg-link {
+  font-size:10.5px;
+  padding:5px 10px
 }
 .cred.cred-active {
   border-color:rgba(74,222,128,.38);
-  box-shadow:0 0 50px rgba(74,222,128,.10),inset 0 0 36px rgba(168,85,247,.05)
+  box-shadow:0 0 38px rgba(74,222,128,.09),inset 0 0 28px rgba(168,85,247,.04)
 }
 .cred-seal {
   width:108px;
@@ -674,36 +678,42 @@ h2 {
   border:1px solid rgba(251,191,36,.28)
 }
 .cred h3 {
-  font-size:clamp(14px,1.5vw,18px);
+  font-size:clamp(13px,1.2vw,15px);
   line-height:1.3;
-  margin:10px 0 14px
+  margin:6px 0 10px
 }
 .cred .row {
   flex-wrap:wrap;
   align-items:baseline;
-  gap:4px 12px
+  gap:4px 10px;
+  padding:5px 0;
+  font-size:11px
 }
 .cred .row span:last-child {
   color:var(--tx);
   text-align:right
 }
+.cred .note {
+  font-size:12px;
+  line-height:1.45
+}
 .cred-seal.cred-logo {
-  width:112px;
-  height:112px;
+  width:76px;
+  height:76px;
   border:none;
   border-radius:0;
   padding:2px;
   background:transparent;
-  filter:drop-shadow(0 6px 16px rgba(74,222,128,.16))
+  filter:drop-shadow(0 4px 12px rgba(74,222,128,.16))
 }
 .cred-seal.cred-logo.light-plate {
-  width:112px;
-  height:92px;
-  border-radius:8px;
+  width:76px;
+  height:62px;
+  border-radius:6px;
   background:#fff;
   border:1px solid rgba(216,180,254,.45);
-  padding:9px;
-  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  padding:6px;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
   filter:none;
   align-self:start
 }
@@ -714,7 +724,7 @@ h2 {
   display:block
 }
 .cred .row.cred-id span:last-child {
-  font-size:11px;
+  font-size:10.5px;
   word-break:break-all;
   text-transform:none
 }
@@ -724,20 +734,20 @@ h2 {
 @media(max-width:560px) {
   .cred {
     grid-template-columns:1fr;
-    padding:22px;
-    gap:16px
+    padding:16px;
+    gap:12px
   }
   .cred-seal {
-    width:98px;
-    height:98px
+    width:72px;
+    height:72px
   }
   .cred-seal.cred-logo {
-    width:104px;
-    height:104px
+    width:68px;
+    height:68px
   }
   .cred-seal.cred-logo.light-plate {
-    width:104px;
-    height:86px
+    width:68px;
+    height:56px
   }
   .cred .row span:last-child {
     text-align:left

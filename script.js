@@ -271,7 +271,7 @@ help:function(){return'<b>[ GENERAL ]</b>\n  whoami, about, skills, certs, proje
 whoami:function(){return'Atharv Edake | Cybersecurity | Blue Team / SOC | Sophos Endpoint Architect'},
 about:function(){return'Learning how attackers think, so defenses can be built to hold.'},
 skills:function(){return PHS.map(function(p){return'<b>'+p[0].toLowerCase()+'</b>: '+p[1].join(', ')}).join('\n')},
-certs:function(){return'Sophos Endpoint Architect (Sophos, Jul 2026 – May 2027 · Active)\nCertified Ethical Hacker / CEH (EC-Council, Apr 2025 · Active — ECC4689250173)'},
+certs:function(){return'Sophos Endpoint Architect (Sophos, Jul 2026 – May 2027 · Active)\nCertified Ethical Hacker / CEH v13 (EC-Council, Apr 2025 · Active — ID: ECC4689250173 · Name: Atharva Edake)'},
 projects:function(){return PRJ.map(function(p,i){return'PRJ-0'+(i+1)+'  '+ex(p[0])}).join('\n')},
 contact:function(){return'Email, LinkedIn &amp; GitHub channels available below. Try: cd contact'},
 ls:function(){return Object.keys(MAP).join('  ')},
