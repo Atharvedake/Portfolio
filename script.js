@@ -153,6 +153,26 @@ var PRJ=[
     artifacts:[['Module 06 README',GH_REPO+'/blob/main/06-splunk-threat-hunting/README.md'],['zeek-lab-events.json',GH_REPO+'/blob/main/06-splunk-threat-hunting/data/zeek-lab-events.json']],
     shots:[['Splunk SPL Hunting (C2 & DNS Exfil)',GH_RAW+'/06-splunk-threat-hunting/screenshots/01-splunk-spl-hunting.png'],['Custom Dashboard (soc_splunk_threat_hunting)',GH_RAW+'/06-splunk-threat-hunting/screenshots/02-splunk-soc-dashboard.png']]}],
 
+  ['Phishing Email Investigation & Python IOC Automation',
+   'Performed Tier 1 SOC phishing forensics on a simulated spear-phishing message (suspicious-invoice-phish.eml), verified Authentication-Results (spf=fail, dkim=none, dmarc=fail on 198.51.100.42), flagged typosquatted domains (micr0soft-support.example) & anchor spoofing via Python (analyze_eml.py), computed attachment SHA256 hashes, and authored formal report INC-003.',
+   ['Python Automation','EML Forensics','SPF/DKIM/DMARC','MITRE T1566','INC-003'],
+   ['Authentication header analysis (spf=fail, dkim=none, dmarc=fail for 198.51.100.42)','Typosquatted From vs Return-Path / Reply-To domain spoofing detection','Python analyze_eml.py extracting deceptive <a href> anchors & attachment SHA256','Formal 13-section INC-003 investigation report mapped to T1566.001 / T1566.002 / T1036'],
+   ['PHISH','BLUE'],
+   ['.eml Forensics','SPF/DKIM/DMARC','analyze_eml.py','INC-003 Report'],
+   {status:'COMPLETED · MODULE 07',cls:'live',repo:GH_REPO+'/tree/main/07-phishing-email-investigation',
+    artifacts:[['Module 07 README',GH_REPO+'/blob/main/07-phishing-email-investigation/README.md'],['analyze_eml.py',GH_REPO+'/blob/main/07-phishing-email-investigation/scripts/analyze_eml.py'],['INC-003 Report',GH_REPO+'/blob/main/07-phishing-email-investigation/reports/INC-003-Phishing-Email-Investigation.md']],
+    shots:[['Phishing Triage Script (analyze_eml.py)',GH_RAW+'/07-phishing-email-investigation/screenshots/01-phishing-triage-script.png']]}],
+
+  ['Advanced Endpoint Attack & Persistence Detection',
+   'Simulated and detected post-exploitation persistence on Windows Server 2022 (WinServer-DC) using Sysmon64 (Event ID 1 & 13) and custom Wazuh rules (endpoint_persistence_rules.xml): Encoded PowerShell execution (Rule 92057/100020, T1059.001), Scheduled Task creation (Rule 100021, T1053.005), and Registry Run Key modification (Rule 100022 chained on Rule 92300, T1547.001), documented in INC-004.',
+   ['Sysmon64','Wazuh Rules 100020-22','PowerShell T1059','Scheduled Tasks','Registry T1547'],
+   ['Encoded PowerShell execution detection (Rule 92057 Level 12 & Rule 100020, T1059.001)','Scheduled Task persistence alerts via Rule 100021 & TaskScheduler ID 106/141 (T1053.005)','Registry Run Key modification escalated to Level 12 (Rule 100022 on Rule 92300, T1547.001)','Documented detection engineering & full triage in INC-004 report'],
+   ['EDR','BLUE'],
+   ['Sysmon ID 1 & 13','Rules 100020-22','Persistence Hunt','INC-004 Report'],
+   {status:'COMPLETED · MODULE 08',cls:'live',repo:GH_REPO+'/tree/main/08-endpoint-persistence-detection',
+    artifacts:[['Module 08 README',GH_REPO+'/blob/main/08-endpoint-persistence-detection/README.md'],['endpoint_persistence_rules.xml',GH_REPO+'/blob/main/08-endpoint-persistence-detection/configs/endpoint_persistence_rules.xml'],['INC-004 Report',GH_REPO+'/blob/main/08-endpoint-persistence-detection/reports/INC-004-Endpoint-Persistence-EncodedPS.md']],
+    shots:[['Wazuh Persistence Alerts (100020-22)',GH_RAW+'/08-endpoint-persistence-detection/screenshots/01-endpoint-persistence-alerts.png'],['Sysmon Event 13 Run Key Detail',GH_RAW+'/08-endpoint-persistence-detection/screenshots/02-persistence-alert-detail.png']]}],
+
   ['Security Lab Virtualization & Attack-Defense Architecture',
    'Isolated VirtualBox multi-VM SOC home lab (SOC-Lab-Net 10.10.10.0/24 + vboxnet0 192.168.56.0/24) connecting Kali Linux attack simulations (Nmap, xfreerdp, curl, dig) against Target-Ubuntu (Suricata 8.0.3, hardened Apache2, FIM) and WinServer-DC (Windows Server 2022 AD DS + Sysmon64), feeding Wazuh SIEM, Splunk Enterprise Docker (port 8000), and Docker osTicket.',
    ['VirtualBox','Kali Linux','Ubuntu Linux','Windows Server 2022','Apache2 Hardening'],
@@ -166,7 +186,7 @@ var PRJ=[
 function aeOpenAnim(el){if(!el)return;el.classList.remove('closing','anim-in');void el.offsetWidth;el.classList.add('anim-in');clearTimeout(el._at);el._at=setTimeout(function(){el.classList.remove('anim-in')},290)}
 function aeCloseAnim(el,bdEl,done){if(!el||el.classList.contains('closing'))return;clearTimeout(el._at);el.classList.remove('anim-in');void el.offsetWidth;el.classList.add('closing');if(bdEl)bdEl.classList.add('closing');setTimeout(function(){el.classList.remove('closing');if(bdEl)bdEl.classList.remove('closing','open');done()},RM?0:230)}
 (function(){var host=$('#projects'),pf=$('#pf'),dg=$('#dg'),bd=$('#cv-backdrop'),lb=$('#ss-lightbox'),ssStage=$('#ss-stage'),ssImg=$('#ss-img'),ssCap=$('#ss-cap'),ssCnt=$('#ss-counter'),ssRaw=$('#ss-raw'),ssPrev=$('#ss-prev'),ssNext=$('#ss-next'),ssClose=$('#ss-close'),ssZin=$('#ss-zin'),ssZout=$('#ss-zout'),ssZrst=$('#ss-zrst'),curShots=[],curIdx=0,em=el('p','note mono','No entries in this category yet. More projects and CTF write-ups will be added here.');if(dg&&dg.parentNode!==document.body)document.body.appendChild(dg);em.hidden=true;host.className='gd';host.parentNode.insertBefore(em,host.nextSibling);
-var ch=function(a){return a.map(function(x){return'<span class="tag">'+ex(x)+'</span>'}).join('')},TL={BLUE:'BLUE TEAM',SYSTEMS:'SYSTEMS & IAM',SPL:'SIEM & THREAT HUNTING · SPL',CTF:'CTF'};
+var ch=function(a){return a.map(function(x){return'<span class="tag">'+ex(x)+'</span>'}).join('')},TL={BLUE:'BLUE TEAM',SYSTEMS:'SYSTEMS & IAM',SPL:'SIEM & THREAT HUNTING · SPL',PHISH:'PHISHING FORENSICS · PYTHON',EDR:'ENDPOINT DETECTION · SYSMON',CTF:'CTF'};
 var Z={cur:1,tgt:1,x:0,y:0,tx:0,ty:0,raf:0,drag:false,sx:0,sy:0,ox:0,oy:0,pinchD:0,pinchS:1};
 function applyT(){if(ssImg){if(Z.cur<=1.001&&Math.abs(Z.x)<.5&&Math.abs(Z.y)<.5){ssImg.style.transform=''}else{ssImg.style.transform='translate3d('+Z.x.toFixed(2)+'px,'+Z.y.toFixed(2)+'px,0) scale('+Z.cur.toFixed(4)+')'}}if(ssZrst)ssZrst.textContent=Math.round(Z.tgt*100)+'%'}
 function clampPan(tx,ty,s){if(!ssImg||!ssStage||s<=1.01)return[0,0];var maxX=Math.max(0,(ssImg.offsetWidth*s-ssStage.clientWidth)/2+40),maxY=Math.max(0,(ssImg.offsetHeight*s-ssStage.clientHeight)/2+40);return[Math.max(-maxX,Math.min(maxX,tx)),Math.max(-maxY,Math.min(maxY,ty))]}
