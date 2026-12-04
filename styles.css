@@ -2259,23 +2259,19 @@ body.cc dialog,body.cc dialog *,body.cc .ss-lb,body.cc .ss-lb * {
   -webkit-user-drag:none;
   image-rendering:auto;
 }
-@keyframes ssFlickerNext {
-  0% { opacity:0; transform:translate3d(14px,0,0) scale(.99); filter:drop-shadow(-4px 0 #E63946) drop-shadow(4px 0 #5ac8ff) }
-  35% { opacity:1; transform:translate3d(-5px,0,0); filter:drop-shadow(3px 0 #A855F7) }
-  68% { opacity:.76; transform:translate3d(2px,0,0) }
-  100% { opacity:1; transform:none; filter:none }
+@keyframes ssIrisNext {
+  0% { opacity:0; transform:scale(.95) }
+  100% { opacity:1; transform:none }
 }
-@keyframes ssFlickerPrev {
-  0% { opacity:0; transform:translate3d(-14px,0,0) scale(.99); filter:drop-shadow(4px 0 #5ac8ff) drop-shadow(-4px 0 #E63946) }
-  35% { opacity:1; transform:translate3d(5px,0,0); filter:drop-shadow(-3px 0 #A855F7) }
-  68% { opacity:.76; transform:translate3d(-2px,0,0) }
-  100% { opacity:1; transform:none; filter:none }
+@keyframes ssIrisPrev {
+  0% { opacity:0; transform:scale(1.04) }
+  100% { opacity:1; transform:none }
 }
-.ss-lb-stage img.ss-flicker-next {
-  animation:ssFlickerNext .24s steps(4,end)
+.ss-lb-stage img.ss-iris-next {
+  animation:ssIrisNext .22s cubic-bezier(.16,1,.3,1)
 }
-.ss-lb-stage img.ss-flicker-prev {
-  animation:ssFlickerPrev .24s steps(4,end)
+.ss-lb-stage img.ss-iris-prev {
+  animation:ssIrisPrev .22s cubic-bezier(.16,1,.3,1)
 }
 
 /* ===== 21C. MOBILE & SMALL SCREEN OPTIMIZATION ===== */
