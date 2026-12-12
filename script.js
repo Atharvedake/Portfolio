@@ -17,7 +17,7 @@
    BOOT ............................ secure-handshake intro overlay
 */
 // ===== EDIT YOUR LINKS HERE =====
-var LINKS={Email:"mailto:Atharvedake2906@gmail.com",LinkedIn:"https://www.linkedin.com/in/atharv-edake-1929am/",GitHub:"https://github.com/Atharvedake"}; // e.g. Email:"mailto:you@example.com"
+var LINKS={Email:"mailto:Atharvedake2906@gmail.com",LinkedIn:"https://www.linkedin.com/in/atharv-edake-1929am/",GitHub:"https://github.com/Atharvedake?tab=repositories"}; // e.g. Email:"mailto:you@example.com"
 var $=function(s,r){return(r||document).querySelector(s)};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOOTED=true,bq=[];function onBoot(f){BOOTED?f():bq.push(f)}
